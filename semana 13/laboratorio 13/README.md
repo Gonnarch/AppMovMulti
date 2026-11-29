@@ -8,7 +8,7 @@ animaciones de entrada, buscador y estadísticas en tiempo real.
 
 ## Cómo ejecutar
 ```bash
-flutter create . --platforms=android,web   # genera carpetas de plataforma (no toca lib/)
+flutter create . --platforms=web          # solo si vas a correr en Chrome (android/ ya viene)
 flutter pub get
 dart run sqflite_common_ffi_web:setup      # solo para web: copia sqlite3.wasm a web/
 flutter run -d chrome                      # o en emulador Android
