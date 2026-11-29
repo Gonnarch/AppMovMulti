@@ -47,3 +47,37 @@ CREATE TABLE productos (
   stock INTEGER NOT NULL
 );
 ```
+
+## Evidencias de ejecución
+App corriendo en Chrome (`flutter run -d chrome`) con la base SQLite en WebAssembly.
+
+### 1. Lista vacía (inicio)
+La base de datos se crea y aún no hay registros.
+![Lista vacía](evidencias/01_lista_vacia.jpg)
+
+### 2. CREATE – Nuevo producto
+Formulario con validaciones; el avatar toma la inicial del nombre.
+![Crear producto](evidencias/02_crear_producto.jpg)
+
+### 3. READ – Lista de productos
+Registros leídos desde SQLite, estadísticas en tiempo real y etiquetas de stock (verde / naranja / Agotado).
+![Lista de productos](evidencias/03_lista_productos.jpg)
+
+### 4. UPDATE – Editar producto
+Se cambia el stock del lapicero de 3 a 25.
+![Editar producto](evidencias/04_editar_producto.jpg)
+
+### 5. UPDATE – Producto actualizado
+El stock y el valor total del inventario se actualizan.
+![Producto actualizado](evidencias/05_producto_actualizado.jpg)
+
+### 6. DELETE – Confirmar eliminación
+![Eliminar producto](evidencias/06_eliminar_producto.jpg)
+
+### 7. Persistencia tras recargar
+Después de eliminar y recargar la página los datos siguen guardados en SQLite.
+![Persistencia](evidencias/07_persistencia_recarga.jpg)
+
+### 8. Buscador
+Filtra la lista por nombre.
+![Buscar producto](evidencias/08_buscar_producto.jpg)
