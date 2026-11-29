@@ -26,12 +26,21 @@ class _ListaScreenState extends State<ListaScreen> {
 
   // ---------------- READ ----------------
   Future<void> _cargarProductos() async {
-    final lista = await DatabaseHelper.instance.obtenerTodos();
-    if (!mounted) return;
-    setState(() {
-      _productos = lista;
-      _cargando = false;
-    });
+    try {
+      final lista = await DatabaseHelper.instance.obtenerTodos();
+      if (!mounted) return;
+      setState(() {
+        _productos = lista;
+        _cargando = false;
+      });
+    } catch (e) {
+      debugPrint('Error al leer la BD: $e');
+      if (!mounted) return;
+      setState(() => _cargando = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error con la base de datos: $e')),
+      );
+    }
   }
 
   List<Producto> get _filtrados => _productos
